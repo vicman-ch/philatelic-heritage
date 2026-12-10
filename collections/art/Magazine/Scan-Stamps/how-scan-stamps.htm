@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>How to Automate the Crop and Straighten of Scanned Stamps Images | Art on Stamps</title><meta content="How to Automate the Crop and Straighten of Scanned Stamps Images — original philatelic article and illustrations from Art on Stamps." name="description"/><link href="https://www.artonstamps.org/Magazine/Scan-Stamps/how-scan-stamps.htm" rel="canonical"/><style>*{box-sizing:border-box}body{margin:0;background:#f8f4ea;color:#27323e;font:18px/1.55 Arial,Helvetica,sans-serif}header{background:#152b48;color:#fff;padding:17px max(20px,calc((100% - 1050px)/2))}header nav{display:flex;flex-wrap:wrap;gap:16px}header a{color:#fff;text-decoration:none;font-size:15px}main{max-width:1050px;margin:28px auto;padding:0 20px 48px;background:#fff;border:1px solid #e5dece;border-radius:10px}h1{font:normal clamp(27px,4vw,38px) Georgia,serif;color:#1a3857;margin:25px 0 16px}article{overflow-wrap:break-word}article p,article li,article td{font-size:inherit;line-height:1.55}article img{max-width:100%;height:auto;object-fit:contain;vertical-align:bottom}article table{max-width:100%;margin:16px auto;border-collapse:separate;border-spacing:8px}article td{vertical-align:bottom}article font{font-size:inherit!important;color:inherit!important;font-family:inherit!important}article a{color:#14537f}article p[align=center],article td[align=center]{text-align:center}article [align=left]{text-align:left}article [align=right]{text-align:right}article h2,article h3{color:#21415d}article div[align=center]{text-align:center}article center{text-align:center}.notice{border-left:4px solid #a8732c;background:#f9f1df;padding:12px 16px;font-weight:600;margin:20px 0}.breadcrumbs{font-size:15px;margin:20px 0}.breadcrumbs a{color:#14537f}footer{max-width:1050px;margin:15px auto 30px;text-align:center;color:#666;font-size:14px}footer a{color:#14537f}@media(max-width:700px){main{border:0;border-radius:0;margin:0;padding:0 14px 25px}article table{display:block;overflow-x:auto;max-width:100%}article td{min-width:0}article img{max-width:min(100%,95vw)}body{font-size:17px}}</style><style>main{max-width:1120px;margin:0 auto;padding:20px 22px}article{font-size:18px;line-height:1.55;overflow-wrap:break-word}article p,article li{font-size:inherit;line-height:inherit}article font,article small{font-size:inherit!important}article img{max-width:100%;height:auto}article table{max-width:100%;margin-left:auto;margin-right:auto}article td{vertical-align:bottom}article td p{text-align:center}article a{overflow-wrap:anywhere}@media(max-width:650px){article table{display:block;overflow-x:auto}main{padding:12px}}</style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>How to Automate the Crop and Straighten of Scanned Stamps Images | Art on Stamps</title><meta content="How to Automate the Crop and Straighten of Scanned Stamps Images — original philatelic article and illustrations from Art on Stamps." name="description"/><link href="https://vicman-ch.github.io/philatelic-heritage/collections/art/Magazine/Scan-Stamps/how-scan-stamps.htm" rel="canonical"/><style>*{box-sizing:border-box}body{margin:0;background:#f8f4ea;color:#27323e;font:18px/1.55 Arial,Helvetica,sans-serif}header{background:#152b48;color:#fff;padding:17px max(20px,calc((100% - 1050px)/2))}header nav{display:flex;flex-wrap:wrap;gap:16px}header a{color:#fff;text-decoration:none;font-size:15px}main{max-width:1050px;margin:28px auto;padding:0 20px 48px;background:#fff;border:1px solid #e5dece;border-radius:10px}h1{font:normal clamp(27px,4vw,38px) Georgia,serif;color:#1a3857;margin:25px 0 16px}article{overflow-wrap:break-word}article p,article li,article td{font-size:inherit;line-height:1.55}article img{max-width:100%;height:auto;object-fit:contain;vertical-align:bottom}article table{max-width:100%;margin:16px auto;border-collapse:separate;border-spacing:8px}article td{vertical-align:bottom}article font{font-size:inherit!important;color:inherit!important;font-family:inherit!important}article a{color:#14537f}article p[align=center],article td[align=center]{text-align:center}article [align=left]{text-align:left}article [align=right]{text-align:right}article h2,article h3{color:#21415d}article div[align=center]{text-align:center}article center{text-align:center}.notice{border-left:4px solid #a8732c;background:#f9f1df;padding:12px 16px;font-weight:600;margin:20px 0}.breadcrumbs{font-size:15px;margin:20px 0}.breadcrumbs a{color:#14537f}footer{max-width:1050px;margin:15px auto 30px;text-align:center;color:#666;font-size:14px}footer a{color:#14537f}@media(max-width:700px){main{border:0;border-radius:0;margin:0;padding:0 14px 25px}article table{display:block;overflow-x:auto;max-width:100%}article td{min-width:0}article img{max-width:min(100%,95vw)}body{font-size:17px}}</style><style>main{max-width:1120px;margin:0 auto;padding:20px 22px}article{font-size:18px;line-height:1.55;overflow-wrap:break-word}article p,article li{font-size:inherit;line-height:inherit}article font,article small{font-size:inherit!important}article img{max-width:100%;height:auto}article table{max-width:100%;margin-left:auto;margin-right:auto}article td{vertical-align:bottom}article td p{text-align:center}article a{overflow-wrap:anywhere}@media(max-width:650px){article table{display:block;overflow-x:auto}main{padding:12px}}</style>
 <!-- Art on Stamps: translation selector (GitHub archive) -->
-<style>header .aos-direct-tools{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 12px;font:14px Arial,sans-serif;color:white}header .aos-direct-tools form{display:flex;gap:5px;align-items:center;margin:0}header .aos-direct-tools input,header .aos-direct-tools select,header .aos-direct-tools button{font:14px Arial,sans-serif;padding:6px 8px;border:1px solid #aaa;border-radius:4px;max-width:100%;color:#203245;background:white}header .aos-direct-tools input{width:190px;min-width:0}header .aos-direct-tools button{cursor:pointer}@media(max-width:600px){header .aos-direct-tools{justify-content:flex-start}header .aos-direct-tools input{width:150px}}</style><style>header .aos-direct-tools{position:relative!important;top:auto!important;right:auto!important;left:auto!important;transform:none!important;margin:16px 0 0!important;padding:6px 0!important;justify-content:flex-end!important;min-height:42px} header .aos-direct-tools select{position:static!important} header .aos-direct-tools form{position:static!important} @media(max-width:600px){header .aos-direct-tools{justify-content:flex-start!important}}</style></head><body><header><nav aria-label="Site navigation"><a href="../../index.html">Art on Stamps</a><a href="../../recently-modernized.html">Recently Modernized Pages</a><a href="../../Magazine/">Magazine</a><a href="../../Art-Gallery/">Art Gallery</a></nav><div class="aos-direct-tools"><form action="../../search.html" id="aos-interior-search" method="get" role="search"><input aria-label="Search Art on Stamps" name="q" placeholder="Search Art on Stamps…" required="" type="search"/><button type="submit">Search</button></form><div><label for="aos-test-language">Language </label><select aria-label="Language" class="lang notranslate" id="aos-test-language" translate="no"><option translate="no" value="en">English</option><option translate="no" value="fr">Français</option><option translate="no" value="de">Deutsch</option><option translate="no" value="es">Español</option><option translate="no" value="it">Italiano</option><option translate="no" value="pt">Português</option><option translate="no" value="ro">Română</option><option translate="no" value="ru">Русский</option><option translate="no" value="zh-CN">中文</option></select></div></div></header><main><p class="breadcrumbs"><a href="../../index.html">Home</a> · <a href="../../recently-modernized.html">Recently Modernized Pages</a> · Magazine</p><h1>How to Automate the Crop and Straighten of Scanned Stamps Images</h1><article>
-<h2 align="center"><font size="1"> </font></h2>
+<style>header .aos-direct-tools{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 12px;font:14px Arial,sans-serif;color:white}header .aos-direct-tools form{display:flex;gap:5px;align-items:center;margin:0}header .aos-direct-tools input,header .aos-direct-tools select,header .aos-direct-tools button{font:14px Arial,sans-serif;padding:6px 8px;border:1px solid #aaa;border-radius:4px;max-width:100%;color:#203245;background:white}header .aos-direct-tools input{width:190px;min-width:0}header .aos-direct-tools button{cursor:pointer}@media(max-width:600px){header .aos-direct-tools{justify-content:flex-start}header .aos-direct-tools input{width:150px}}</style><style>header .aos-direct-tools{position:relative!important;top:auto!important;right:auto!important;left:auto!important;transform:none!important;margin:16px 0 0!important;padding:6px 0!important;justify-content:flex-end!important;min-height:42px} header .aos-direct-tools select{position:static!important} header .aos-direct-tools form{position:static!important} @media(max-width:600px){header .aos-direct-tools{justify-content:flex-start!important}}</style><style>body{font-size:16px}main{padding:12px 22px 10px!important;min-height:0!important}h1{text-align:center;margin:12px 0 16px}article{font-size:16px!important;line-height:1.45!important}article p{margin:7px 0;line-height:1.45!important}article table{margin:8px auto!important;border-spacing:8px 4px!important}article td{vertical-align:bottom!important}article td p{margin:3px 0}article img{vertical-align:bottom!important}footer{margin:10px auto 16px!important}article p:last-child{margin-bottom:0}</style></head><body><header><nav aria-label="Site navigation"><a href="../../index.html">Art on Stamps</a><a href="../../recently-modernized.html">Recently Modernized Pages</a><a href="../../magazine_toc.htm">Magazine</a><a href="../../arts_gallery_toc.htm">Art Gallery</a></nav><div class="aos-direct-tools"><form action="../../search.html" id="aos-interior-search" method="get" role="search"><input aria-label="Search Art on Stamps" name="q" placeholder="Search Art on Stamps…" required="" type="search"/><button type="submit">Search</button></form><div><div id="aos-gtranslate"></div></div></div></header><main><h1>How to Automate the Crop and Straighten of Scanned Stamps Images</h1><article>
+<h2 align="center"></h2>
 <h2 align="center"><span style="font-weight: 400"><font face="Arial">How to 
 Automate the</font></span></h2>
 <h2 align="center"><span style="font-weight: 400"><font face="Arial">Mass 
 Scanning of Stamps</font></span></h2>
 <blockquote>
 <p align="justify"><font face="Arial" size="2">This article was prompted by a 
-recent discussion on the newsgroup <a href="news:rec.collecting.stamps">
+recent discussion on the newsgroup <a href="../../Magazine/Scan-Stamps/news:rec.collecting.stamps">
 news:rec.collecting.stamps</a> . A participant asked if it is possible to place 
 a few dozen of stamp on the scanner at a time, and then have some software that 
 automatically separates the individual stamps into separate image files.</font></p>
@@ -26,7 +26,7 @@ that I have scanned at ones, with a scanning resolution of 600 pixel/inch.
 Please note that I have tried to scan with 300 ppi, but the final results 
 weren't good enough.</font></p>
 </blockquote>
-<p align="center"><img border="0" height="418" src="tales-all.jpg" width="545"/></p>
+<p align="center" style="text-align:center;margin:6px auto"><img border="0" height="418" src="aos-caption-images/f21bc04fa71551df301c.jpg" width="545"/></p>
 <blockquote>
 <p align="left"><font face="Arial" size="2">The stamps weren't aligned, because 
 I saw that I get better results when the images are slanted. The image above is 
@@ -41,9 +41,9 @@ below:</font></p>
 <table bgcolor="#000000" border="2" bordercolordark="#FFFFFF" bordercolorlight="#FFFFFF" cellspacing="1" width="90%">
 <tr>
 <td width="33%">
-<p align="center"><img border="0" height="201" src="tales-3.jpg" width="152"/></p></td>
-<td align="center" width="33%"><img border="0" height="201" src="tales-2.jpg" width="152"/></td>
-<td align="center" width="34%"><img border="0" height="201" src="tales-1.jpg" width="152"/></td>
+<p align="center" style="text-align:center;margin:6px auto"><img border="0" height="201" src="aos-caption-images/eecfc5e7a635ecbf9a78.jpg" width="152"/></p></td>
+<td align="center" width="33%"><img border="0" height="201" src="aos-caption-images/e8b5aa39c97da51e163b.jpg" width="152"/></td>
+<td align="center" width="34%"><img border="0" height="201" src="aos-caption-images/a4db05b1cd401dcf3951.jpg" width="152"/></td>
 </tr>
 </table>
 </center>
@@ -58,9 +58,9 @@ of course better.</font></p>
 <center>
 <table bgcolor="#000000" border="2" bordercolordark="#FFFFFF" bordercolorlight="#FFFFFF" cellspacing="1" width="90%">
 <tr>
-<td align="center" width="33%"><img border="0" height="201" src="tales-4.jpg" width="153"/></td>
-<td align="center" width="33%"><img border="0" height="201" src="tales-5.jpg" width="152"/></td>
-<td align="center" width="34%"><img border="0" height="201" src="tales-6.jpg" width="153"/></td>
+<td align="center" width="33%"><img border="0" height="201" src="aos-caption-images/ce95a6424c1de3d2cdf7.jpg" width="153"/></td>
+<td align="center" width="33%"><img border="0" height="201" src="aos-caption-images/138b77fb5d29cb7c121d.jpg" width="152"/></td>
+<td align="center" width="34%"><img border="0" height="201" src="aos-caption-images/1b6c690ebfafe4bf15a0.jpg" width="153"/></td>
 </tr>
 </table>
 </center>
@@ -69,13 +69,13 @@ of course better.</font></p>
 <p align="left"><font face="Arial" size="2">I was curious to know what happens 
 if I try sticking together some images, and you can see the result below :</font></p>
 </blockquote>
-<p align="center"><img border="0" height="201" src="tales-4.jpg" width="153"/><img border="0" height="201" src="tales-3.jpg" width="152"/><img border="0" height="201" src="tales-2.jpg" width="152"/><img border="0" height="201" src="tales-1.jpg" width="152"/></p>
+<p align="center" style="text-align:center;margin:6px auto"><img border="0" height="201" src="aos-caption-images/ce95a6424c1de3d2cdf7.jpg" width="153"/><img border="0" height="201" src="aos-caption-images/eecfc5e7a635ecbf9a78.jpg" width="152"/><img border="0" height="201" src="aos-caption-images/e8b5aa39c97da51e163b.jpg" width="152"/><img border="0" height="201" src="aos-caption-images/a4db05b1cd401dcf3951.jpg" width="152"/></p>
 <blockquote>
 <p align="justify"><font face="Arial" size="2">Not so bad, in my humble opinion. 
 Then I've tried the same thing but this time with some imperforated stamps, that 
 weren't always properly cut. Firstly, the general scan:</font></p>
 </blockquote>
-<p align="center"><img border="0" height="329" src="animals-all.jpg" width="377"/></p>
+<p align="center" style="text-align:center;margin:6px auto"><img border="0" height="329" src="aos-caption-images/0c9f76150af38ada33f6.jpg" width="377"/></p>
 <blockquote>
 <p align="left"><font face="Arial" size="2">And now the individual results:</font></p>
 </blockquote>
@@ -83,10 +83,10 @@ weren't always properly cut. Firstly, the general scan:</font></p>
 <center>
 <table bgcolor="#000000" border="2" bordercolordark="#FFFFFF" bordercolorlight="#FFFFFF" cellspacing="1" width="90%">
 <tr>
-<td align="center" width="25%"><img border="0" height="117" src="animals-1.jpg" width="152"/></td>
-<td align="center" width="25%"><img border="0" height="105" src="animals-2.jpg" width="152"/></td>
-<td align="center" width="25%"><img border="0" height="119" src="animals-3.jpg" width="147"/></td>
-<td align="center" width="25%"><img border="0" height="200" src="animals-4.jpg" width="109"/></td>
+<td align="center" width="25%"><img border="0" height="117" src="aos-caption-images/5a3d7dff706d17495eb2.jpg" width="152"/></td>
+<td align="center" width="25%"><img border="0" height="105" src="aos-caption-images/fcd6641b54b310622e62.jpg" width="152"/></td>
+<td align="center" width="25%"><img border="0" height="119" src="aos-caption-images/095d1d4b7e9083e155c7.jpg" width="147"/></td>
+<td align="center" width="25%"><img border="0" height="200" src="aos-caption-images/8b7ffe337739357cfde0.jpg" width="109"/></td>
 </tr>
 </table>
 </center>
@@ -110,17 +110,17 @@ Photo Gallery. </font></p>
 <p align="justify"><font face="Arial" size="2">Here are my results of the separation with the mentioned program, by using the first scan presented on this page, the one that has a very low resolution.</font></p>
 <table align="center" border="0" cellspacing="3" width="90%">
 <tr>
-<td><div align="center"><font face="Arial" size="2"><img height="205" src="tales-1-1.jpg" width="178"/></font></div></td>
-<td><div align="center"><font face="Arial" size="2"><img height="201" src="tales-2-1.jpg" width="172"/></font></div></td>
-<td><div align="center"><font face="Arial" size="2"><img height="213" src="tales-3-1.jpg" width="171"/></font></div></td>
+<td><div align="center"><font face="Arial" size="2"><img height="205" src="aos-caption-images/5379540b25251cee75fd.jpg" width="178"/></font></div></td>
+<td><div align="center"><font face="Arial" size="2"><img height="201" src="aos-caption-images/efdea8cae4777cc9ca4e.jpg" width="172"/></font></div></td>
+<td><div align="center"><font face="Arial" size="2"><img height="213" src="aos-caption-images/0990db996863b466643f.jpg" width="171"/></font></div></td>
 </tr>
 </table>
 <p align="left"><font face="Arial" size="2">Four stamps were selected automatically by the program and the remaining  two were manually framed by myself (it is easy to do). I haven't de-slanted the results, because this has to be done  with another program. </font></p>
 <table align="center" border="0" cellspacing="3" width="90%">
 <tr>
-<td><div align="center"><font face="Arial" size="2"><img height="203" src="tales-4-1.jpg" width="198"/></font></div></td>
-<td><div align="center"><font face="Arial" size="2"><img height="201" src="tales-5-1.jpg" width="154"/></font></div></td>
-<td><div align="center"><font face="Arial" size="2"><img height="199" src="tales-6-1.jpg" width="166"/></font></div></td>
+<td><div align="center"><font face="Arial" size="2"><img height="203" src="aos-caption-images/ba51dd18de6c1acbbedc.jpg" width="198"/></font></div></td>
+<td><div align="center"><font face="Arial" size="2"><img height="201" src="aos-caption-images/510e2c5e7e26fed9a4f8.jpg" width="154"/></font></div></td>
+<td><div align="center"><font face="Arial" size="2"><img height="199" src="aos-caption-images/20506c34eddde2cda235.jpg" width="166"/></font></div></td>
 </tr>
 </table>
 <p align="left"><font face="Arial" size="2">In my opinion this is a very good program, with an unbeatable price. Many thanks to Jason Drake, its author, and to Bill Sharpe, who reviewed it for Linn's!
@@ -128,8 +128,6 @@ Photo Gallery. </font></p>
 </font></p>
 </blockquote>
 <hr/>
-<div align="center"><center>
-</center></div>
 <hr/>
-</article><p class="breadcrumbs"><a href="../../recently-modernized.html">← Recently Modernized Pages</a> · <a href="../../index.html">Home</a></p></main><footer>© 1997 – 2026, Victor Manta Switzerland / USA All rights reserved worldwide</footer>
-<div aria-hidden="true" id="google_translate_element_aos_test" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"></div><script src="../../aos-translation-pilot.js?v=20261028-final"></script></body></html>
+</article></main><footer>© 1997 – 2026, Victor Manta Switzerland / USA All rights reserved worldwide</footer>
+<div aria-hidden="true" id="google_translate_element_aos_test" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"></div><script>window.gtranslateSettings={default_language:'en',languages:['en','fr','de','es','it','pt','ro','ru','zh-CN'],wrapper_selector:'#aos-gtranslate',native_language_names:true,detect_browser_language:false};</script><script defer="" src="https://cdn.gtranslate.net/widgets/latest/dropdown.js"></script></body></html>
