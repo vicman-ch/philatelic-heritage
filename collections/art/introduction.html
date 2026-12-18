@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art on Stamps — Introduction</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe4;color:#183247;font-family:Georgia,serif}header{background:#122c43;color:#fff;padding:14px clamp(18px,4vw,60px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10;border-bottom:1px solid #c5a16c}.brand{font-size:clamp(21px,3vw,32px);color:#fff;text-decoration:none}.skip{background:#f5efe4;color:#122c43;border:1px solid #c5a16c;border-radius:4px;padding:11px 18px;font:600 16px Arial,sans-serif;text-decoration:none;white-space:nowrap}.skip:hover,.skip:focus-visible{background:#e6d5b8}.wrap{width:min(1120px,95vw);margin:24px auto;text-align:center}.player{position:relative;background:#122c43;box-shadow:0 6px 22px #0002;border:1px solid #b79d75;line-height:0}.player video{width:100%;height:auto;max-height:72vh;display:block;background:#122c43}.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:17px auto;font:15px Arial,sans-serif}.controls label{display:inline-flex;align-items:center;gap:8px}.controls select{padding:8px;max-width:min(400px,65vw);font:inherit;border:1px solid #b79d75;color:#122c43;background:#fff;border-radius:4px}.controls button{background:#122c43;color:white;border:1px solid #122c43;padding:10px 16px;border-radius:4px;cursor:pointer;font:600 15px Arial}.note{font:14px Arial;color:#58616b;margin:8px auto}.end{margin:18px auto}@media(max-width:480px){header{padding:12px}.skip{font-size:13px;padding:10px 8px}.controls{gap:10px}.wrap{margin:12px auto}.brand{font-size:20px}}
+body.embedded .wrap{margin:12px auto}.embedded .player video{max-height:calc(100vh - 215px);min-height:100px}.embedded header{padding:9px clamp(12px,3vw,32px)}.embedded .controls{margin:10px auto;gap:9px}.embedded .end{margin:12px auto 16px}.embedded .note{margin:6px auto}.embedded .brand{font-size:clamp(20px,3vw,28px)}
+@media(max-width:560px){.embedded .player video{max-height:calc(100vh - 255px)}}
+</style></head><body>
+<header><a class="brand" href="index.html">Art on Stamps</a><a id="skip" class="skip" href="index.html">Skip introduction →</a></header>
+<main class="wrap">
+ <div class="player"><video id="film" playsinline controls preload="metadata" poster="assets/art-on-stamps-intro-poster.jpg" aria-label="Art on Stamps introduction, 26.25 seconds"><source src="assets/art-on-stamps-intro.mp4" type="video/mp4"></video></div>
+ <div class="controls"><button id="start" type="button">Play introduction</button><label for="voice">Narration <select id="voice"><option value="recorded">Recorded voice</option></select></label></div>
+ <div class="note" id="hint">Select a narration voice or use the recording.</div>
+ <div class="end"><a class="skip" href="index.html" id="enter">Enter Art on Stamps →</a></div>
+</main>
+<script>
+const film=document.getElementById('film'), start=document.getElementById('start'), voice=document.getElementById('voice'), hint=document.getElementById('hint');
+const lines=['Welcome to Art on Stamps.','Masterpieces from centuries of art.','Discover the stories of first day covers.','And the beauty of maximum cards.','From Europe, to America and beyond.','Enter our museum of art in miniature.'];
+const scene=4.375, speech=window.speechSynthesis;
+let voices=[],last=-1,finished=false, finishTimer;
+const embedded=window.parent!==window&&new URLSearchParams(location.search).get('embedded')==='1';
+if(embedded)document.body.classList.add('embedded');
+function remember(){for(const key of ['localStorage','sessionStorage']){try{window[key].setItem('aos-intro-v6-seen','1')}catch(e){}}}
+function finish(){clearTimeout(finishTimer);remember();film.pause();cancel();if(embedded){window.parent.postMessage('aos-intro-close',location.origin)}else{location.replace('index.html')}}
+remember();
+function populate(){if(!speech)return; const chosen=voice.value;voices=speech.getVoices().filter(v=>/^en[-_]/i.test(v.lang)||v.lang==='en').sort((a,b)=>Number(/natural|online|google/i.test(b.name))-Number(/natural|online|google/i.test(a.name)));voice.replaceChildren(new Option('Recorded voice','recorded'));voices.forEach((v,i)=>voice.add(new Option(v.name+' ('+v.lang+')',String(i))));if(chosen&&Array.from(voice.options).some(o=>o.value===chosen))voice.value=chosen;hint.textContent=voices.length?'Try an English voice installed on your computer, or the recording.':'The recording is available; no English browser voice was detected.';}
+if(speech){populate();speech.addEventListener('voiceschanged',populate);}else{hint.textContent='The recording is available; browser narration is not supported.'}
+function cancel(){if(speech)speech.cancel()}
+function choose(){cancel();last=-1;film.muted=voice.value!=='recorded';if(!film.paused) narrate();}
+function narrate(){if(!speech||voice.value==='recorded'||film.paused||film.ended)return;let i=Math.min(lines.length-1, Math.floor(film.currentTime/scene));let t=film.currentTime-i*scene;if(i===last||t>1.5)return;last=i;cancel();const u=new SpeechSynthesisUtterance(lines[i]);u.voice=voices[Number(voice.value)]||null;u.lang=u.voice?.lang||'en-US';u.rate=1.0;u.pitch=1;u.onerror=()=>{voice.value='recorded';film.muted=false;hint.textContent='The selected system voice was unavailable; the recording has resumed.'};speech.speak(u);}
+voice.addEventListener('change',choose);film.addEventListener('timeupdate',narrate);film.addEventListener('play',()=>{clearTimeout(finishTimer);finished=false;start.textContent='Pause introduction';film.muted=voice.value!=='recorded';narrate()});film.addEventListener('pause',()=>{cancel();start.textContent=film.ended?'Replay introduction':'Resume introduction'});film.addEventListener('seeking',()=>{cancel();last=-1});film.addEventListener('ended',()=>{cancel();finished=true;start.textContent='Replay introduction';hint.textContent='Introduction complete. Entering Art on Stamps…';finishTimer=setTimeout(finish,1100);});
+start.addEventListener('click',()=>{if(!film.paused){film.pause();return}if(film.ended||finished){film.currentTime=0;last=-1;}film.muted=voice.value!=='recorded';film.play().catch(()=>{hint.textContent='Use the play control on the video.'})});
+for(const link of document.querySelectorAll('header a, #enter'))link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();finish()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finish()}});
+film.play().catch(()=>{hint.textContent='Click Play introduction to begin, or Skip introduction to enter the site.';});
+window.addEventListener('pagehide',cancel);
+</script></body></html>
