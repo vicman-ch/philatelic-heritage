@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Romania as Shown by Its Stamps — Introduction</title><link rel="canonical" href="https://vicman-ch.github.io/philatelic-heritage/collections/romania/introduction.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe4;color:#183247;font-family:Georgia,serif}header{background:#122c43;color:#fff;padding:14px clamp(18px,4vw,60px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10;border-bottom:1px solid #c5a16c}.brand{font-size:clamp(21px,3vw,32px);color:#fff;text-decoration:none}.skip{background:#f5efe4;color:#122c43;border:1px solid #c5a16c;border-radius:4px;padding:11px 18px;font:600 16px Arial,sans-serif;text-decoration:none;white-space:nowrap}.skip:hover,.skip:focus-visible{background:#e6d5b8}.wrap{width:min(1120px,95vw);margin:24px auto;text-align:center}.player{background:#122c43;box-shadow:0 6px 22px #0002;border:1px solid #b79d75;line-height:0}.player video{width:100%;height:auto;max-height:72vh;display:block;background:#122c43}.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:17px auto;font:15px Arial,sans-serif}.controls label{display:inline-flex;align-items:center;gap:8px}.controls select{font:inherit;color:#122c43;padding:8px;border:1px solid #b79d75;border-radius:4px;background:white}.controls button{background:#122c43;color:white;border:1px solid #122c43;padding:10px 16px;border-radius:4px;cursor:pointer;font:600 15px Arial}.end{margin:18px auto}@media(max-width:480px){header{padding:12px}.skip{font-size:13px;padding:10px 8px}.wrap{margin:12px auto}.brand{font-size:20px}}
+</style></head><body>
+<header><a class="brand" href="index.html">Romania on Stamps</a><a class="skip" href="index.html">Skip Introduction →</a></header>
+<main class="wrap">
+<div class="player"><video id="film" controls playsinline preload="metadata" poster="assets/romania-introduction/poster.jpg" aria-label="Romania on Stamps introduction, 30 seconds"><source src="assets/romania-introduction/female.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+<div class="controls"><label for="narration">Narration: <select id="narration" aria-label="Narration voice"><option value="auto" selected>Preferred female voice (automatic)</option><option value="female">Recorded female voice</option><option value="male">Recorded male voice</option></select></label><button id="start" type="button">Play introduction</button><a class="skip" href="index.html">Explore Romania on Stamps →</a></div><p id="voicehint" style="font:14px Arial;color:#58616b" aria-live="polite">The available English voices depend on your browser.</p>
+</main><script>
+const film=document.getElementById('film'), start=document.getElementById('start'), narration=document.getElementById('narration'), hint=document.getElementById('voicehint');
+const tracks={female:film.querySelector('source').src,male:'assets/romania-introduction/male.mp4',music:'assets/romania-introduction/music.mp4'};
+const speech=window.speechSynthesis, starts=[0,4,9,14,20,25];
+const lines=["Welcome to Romania, as shown by its stamps.", "Explore its landscapes, traditional villages, and natural beauty.", "Meet the figures who shaped its history and heritage.", "Discover Romanian art, from Grigorescu to Brancusi.", "And the remarkable works of the modern avant-garde.", "Come and discover Romania, one stamp at a time."];
+let voices=[],preferred=null,mode='female',activeVoice=null,last=-1,changing=false,changeId=0,engaged=false;
+function female(v){return /female|zira|jenny|aria|samantha|victoria|karen|moira|tessa|libby|susan|hazel|cortana|ava|allison|serena|emma|olivia|natasha|google us english|google uk english female|sonia|michelle|ana|nancy|salli|joanna|sarah|amy/i.test(v.name)&&!(/male\b/i.test(v.name)&&! /female/i.test(v.name));}
+function score(v){return Number(/natural|neural|online|premium|enhanced|google/i.test(v.name))*10+Number(/en-US/i.test(v.lang))*2;}
+function populate(){
+ if(!speech)return;
+ const prior=narration.value;
+ voices=speech.getVoices().filter(v=>/^en(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a));
+ preferred=voices.find(female)||null;
+ narration.querySelectorAll('option[data-system]').forEach(o=>o.remove());
+ voices.forEach(v=>{let opt=new Option(v.name+' ('+v.lang+')','system:'+v.voiceURI);opt.dataset.system='1';narration.add(opt)});
+ narration.value=[...narration.options].some(o=>o.value===prior)?prior:'auto';
+ if(!engaged&&film.paused)selectVoice(false);
+}
+function cancelSpeech(){if(speech)speech.cancel()}
+function selectVoice(resumeOverride){
+ let value=narration.value;
+ activeVoice=value==='auto'?preferred:(value.startsWith('system:')?voices.find(v=>'system:'+v.voiceURI===value):null);
+ const next=activeVoice?'music':(value==='male'?'male':'female');
+ hint.textContent=activeVoice?'Browser narration: '+activeVoice.name+'.':value==='auto'?'No recognized female English browser voice; playing the recorded female voice. Try another voice in the list.':(value==='male'?'Recorded male narration.':'Recorded female narration.');
+ cancelSpeech();last=-1;
+ if(next===mode)return;
+ const token=++changeId, time=film.currentTime, resume=resumeOverride===true||(!film.paused&&!film.ended);
+ changing=true;film.pause();mode=next;
+ film.addEventListener('loadedmetadata',()=>{
+   if(token!==changeId)return;
+   film.currentTime=Math.min(time,film.duration||30);changing=false;
+   if(resume)film.play().catch(()=>{});
+ },{once:true});
+ film.src=tracks[next];film.load();
+}
+function narrate(){
+ if(!speech||!activeVoice||changing||film.paused||film.ended||film.seeking||film.muted)return;
+ const time=film.currentTime;let idx=starts.findLastIndex(t=>t<=time);
+ if(idx<0||idx===last)return;
+ last=idx;
+ cancelSpeech();
+ if(time-starts[idx]>1.0)return;
+ const u=new SpeechSynthesisUtterance(lines[idx]);u.voice=activeVoice;u.lang=activeVoice.lang;u.rate=1.08*film.playbackRate;u.volume=film.volume;
+ u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;narration.value='female';selectVoice(true);};
+ speech.speak(u);
+}
+if(speech){populate();speech.addEventListener('voiceschanged',populate);}
+else{hint.textContent='Browser voices unavailable; choose one of the two recorded voices.';}
+narration.addEventListener('change',()=>{engaged=true;selectVoice(false);if(!changing)narrate();});
+start.addEventListener('click',()=>{engaged=true;if(film.ended){last=-1;film.currentTime=0;}if(film.paused)film.play().catch(()=>{});else film.pause();});
+film.addEventListener('play',()=>{engaged=true;start.textContent='Pause introduction';narrate()});
+film.addEventListener('playing',narrate);
+film.addEventListener('timeupdate',narrate);
+film.addEventListener('pause',()=>{cancelSpeech();last=-1;start.textContent=film.ended?'Replay introduction':'Play introduction'});
+film.addEventListener('seeking',()=>{cancelSpeech();last=-1});
+film.addEventListener('seeked',narrate);
+film.addEventListener('volumechange',()=>{if(film.muted)cancelSpeech();});
+film.addEventListener('ended',()=>{cancelSpeech();last=-1;start.textContent='Replay introduction'});
+window.addEventListener('pagehide',cancelSpeech);
+</script></body></html>
