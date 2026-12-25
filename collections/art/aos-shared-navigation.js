@@ -20,6 +20,17 @@ if(menu){
       a.textContent=item[0];
       row.appendChild(a);
     });
+    var stamp=document.createElement('a');
+    stamp.className='aos-catalogue-menu-link';
+    stamp.href='/philatelic-heritage/collections/art/stampframe.html';
+    stamp.textContent='Stampframe';
+    stamp.target='_blank';
+    stamp.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      var win=window.open(this.href,'Stampframe','popup=yes,width=1200,height=800,resizable=yes,scrollbars=yes');
+      if(win){e.preventDefault();win.focus();}
+    });
+    row.appendChild(stamp);
     other.before(row);row.appendChild(other);
     var style=document.createElement('style');
     style.textContent='#aos-shared-navigation .aos-catalogue-menu-row{display:flex;flex:0 0 100%;width:100%;min-width:0;box-sizing:border-box;align-items:stretch;justify-content:center;flex-wrap:wrap}'+
