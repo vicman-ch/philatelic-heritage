@@ -23,7 +23,7 @@ if(menu){
     var stamp=document.createElement('a');
     stamp.className='aos-catalogue-menu-link';
     stamp.href='/philatelic-heritage/collections/art/stampframe.html';
-    stamp.textContent='Stampframe';
+    stamp.textContent='Digital Frame';stamp.dataset.digitalFrameTitle='';stamp.classList.add('notranslate');stamp.setAttribute('translate','no');
     stamp.target='_blank';
     stamp.addEventListener('click',function(e){
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -89,4 +89,27 @@ document.addEventListener('click',function(e){if(!root.contains(e.target))root.q
  if(language){var group=language.parentElement;if(group===header||group.classList.contains('top'))group=language;var tools=document.createElement('div');tools.className='aos-header-tools';group.before(tools);tools.append(form,group);}else{var top=header.querySelector('.top')||header;top.appendChild(form);}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
+})();
+
+
+(function(){
+  if(window.__digitalFrameTitleLanguage)return;window.__digitalFrameTitleLanguage=true;
+  const names={en:'Digital Frame',ro:'Tablou digital',fr:'Cadre numérique',de:'Digitaler Bilderrahmen',es:'Marco digital',it:'Cornice digitale',pt:'Moldura digital',ru:'Цифровая фоторамка','zh-CN':'数码相框'};
+  let chosen='';
+  function code(value){const v=String(value||'').split(/[|/]/).filter(Boolean).pop();return v&&Object.keys(names).find(k=>k.toLowerCase()===v.toLowerCase())||''}
+  function current(){
+    if(chosen)return chosen;
+    try{const match=document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);if(match){const lang=code(decodeURIComponent(match[1]));if(lang)return lang}}catch(e){}
+    const select=document.querySelector('select.gt_selector');return code(select&&select.value)||'en';
+  }
+  function apply(){
+    const name=names[current()]||names.en;
+    document.querySelectorAll('[data-digital-frame-title]').forEach(el=>{if(el.textContent!==name)el.textContent=name});
+    if(document.querySelector('.wordmark[data-digital-frame-title]')&&document.title!==name+' — Art on Stamps')document.title=name+' — Art on Stamps';
+  }
+  document.addEventListener('change',e=>{const el=e.target;if(el.matches('select.gt_selector, #stampframe-language select, #aos-gtranslate select, .gtranslate_wrapper select')){chosen=code(el.value)||'en';apply()}},true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});
+  apply();window.addEventListener('pageshow',()=>{chosen='';apply()});
+  // Widget and shared navigation may be populated after this script.
+  new MutationObserver(()=>apply()).observe(document.documentElement,{childList:true,subtree:true});
 })();
