@@ -21,10 +21,63 @@ for(const f of figures)f.querySelector('button').addEventListener('click',()=>zo
 dialog.addEventListener('click',()=>dialog.close());
 const frame=document.getElementById('frame'),slide=document.getElementById('slide'),duration=document.getElementById('delay'),pause=document.getElementById('pause');let i=0,timer=null,playing=true;
 function refresh(){let f=figures[i];slide.src=f.querySelector('img').src;slide.alt=f.querySelector('img').alt;document.getElementById('frameTitle').textContent='Utagawa Hiroshige — '+(f.querySelector('.country-name')?.textContent||f.dataset.country);const parts=[f.querySelector('.series')?.textContent,f.querySelector('.work-caption')?.textContent||f.querySelector('.unit-name')?.textContent].filter(Boolean);document.getElementById('frameCaption').textContent=parts.join(' · ')||f.dataset.caption;document.getElementById('counter').textContent=(i+1)+' / '+figures.length}
-function start(){clearInterval(timer);if(playing)timer=setInterval(()=>{i=(i+1)%figures.length;refresh()},Number(duration.value))}
+
+let hiroDeadline=0;
+function start(){clearTimeout(timer);timer=null;
+ if(!playing||!frame.classList.contains('open')||document.hidden)return;
+ hiroDeadline=Date.now()+Number(duration.value);
+ timer=setTimeout(()=>{timer=null;if(!document.hidden&&playing&&frame.classList.contains('open')){i=(i+1)%figures.length;refresh();start()}},Number(duration.value))}
+function recoverHiro(){
+ if(!frame.classList.contains('open')||!playing||document.hidden)return;
+ if(timer&&Date.now()>hiroDeadline+1000){clearTimeout(timer);timer=null;i=(i+1)%figures.length;refresh()}
+ if(!timer)start()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);timer=null}else recoverHiro()});
+window.addEventListener('focus',recoverHiro);
+window.addEventListener('pageshow',recoverHiro);
+setInterval(recoverHiro,4000);
+
+function createFrameWakeLock(isActive,report=()=>{}){
+ let lock=null,pending=false,leaving=false;
+ function desired(){return !leaving&&!document.hidden&&isActive()}
+ function release(){
+  const old=lock;lock=null;
+  if(old&&!old.released)old.release().catch(()=>{});
+ }
+ async function acquire(){
+  if(!desired()){release();return}
+  if(lock&&!lock.released){report('active');return}
+  if(pending)return;
+  if(!navigator.wakeLock||!window.isSecureContext){report('unsupported');return}
+  pending=true;
+  try{
+   const obtained=await navigator.wakeLock.request('screen');
+   if(!desired()){await obtained.release();return}
+   lock=obtained;
+   report(obtained.released?'unavailable':'active');
+   obtained.addEventListener('release',()=>{
+    if(lock===obtained){lock=null;if(desired())report('unavailable')}
+   },{once:true});
+  }catch(e){if(desired())report('unavailable')}
+  finally{pending=false}
+ }
+ function sync(){if(desired())acquire();else release()}
+ document.addEventListener('visibilitychange',sync);
+ document.addEventListener('fullscreenchange',sync);
+ window.addEventListener('focus',sync);
+ window.addEventListener('pageshow',()=>{leaving=false;sync()});
+ window.addEventListener('pagehide',()=>{leaving=true;release()});
+ document.addEventListener('pointerdown',sync,{passive:true});
+ document.addEventListener('keydown',sync);
+ setInterval(sync,15000);
+ return {sync,release};
+}
+
+const hiroScreen=createFrameWakeLock(()=>frame.classList.contains('open'));
+
 function step(n){i=(i+n+figures.length)%figures.length;refresh();start()}
-document.getElementById('openFrame').onclick=()=>{document.body.classList.add('frame-open');frame.classList.add('open');i=0;playing=true;pause.classList.remove('is-paused');refresh();start()}
-document.getElementById('closeFrame').onclick=()=>{clearInterval(timer);frame.classList.remove('open');document.body.classList.remove('frame-open');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+document.getElementById('openFrame').onclick=()=>{document.body.classList.add('frame-open');frame.classList.add('open');i=0;playing=true;pause.classList.remove('is-paused');refresh();start();hiroScreen.sync()}
+document.getElementById('closeFrame').onclick=()=>{clearInterval(timer);frame.classList.remove('open');hiroScreen.sync();document.body.classList.remove('frame-open');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
 document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
 pause.onclick=()=>{playing=!playing;pause.classList.toggle('is-paused',!playing);start()};duration.onchange=start;
 document.getElementById('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})};
