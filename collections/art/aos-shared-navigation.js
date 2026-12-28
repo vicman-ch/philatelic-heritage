@@ -24,12 +24,13 @@ if(menu){
     stamp.className='aos-catalogue-menu-link';
     stamp.href='/philatelic-heritage/collections/art/stampframe.html';
     stamp.textContent='Digital Frame';stamp.dataset.digitalFrameTitle='';stamp.classList.add('notranslate');stamp.setAttribute('translate','no');
-    stamp.target='_blank';
-    stamp.addEventListener('click',function(e){
-      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-      var win=window.open(this.href,'Stampframe','popup=yes,width=1200,height=800,resizable=yes,scrollbars=yes');
-      if(win){e.preventDefault();win.focus();}
-    });
+    function setFrameOrigin(e){
+      var u=new URL('/philatelic-heritage/collections/art/stampframe.html',location.href);
+      u.searchParams.set('return',location.href);
+      if(e&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0)u.searchParams.set('sameTab','1');
+      stamp.href=u.href;
+    }
+    setFrameOrigin();stamp.addEventListener('click',setFrameOrigin);stamp.addEventListener('auxclick',setFrameOrigin);
     row.appendChild(stamp);
     other.before(row);row.appendChild(other);
     var style=document.createElement('style');
